@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="..\Directory.Build.props" Condition="Exists('..\Directory.Build.props')" />
+  <Import Project="..\yixianpai-mod-sdk\Directory.Build.props" Condition="!Exists('..\Directory.Build.props') and Exists('..\yixianpai-mod-sdk\Directory.Build.props')" />
+  <Import Project="..\yixianpai-mod-sdk-latest\Directory.Build.props" Condition="!Exists('..\Directory.Build.props') and !Exists('..\yixianpai-mod-sdk\Directory.Build.props') and Exists('..\yixianpai-mod-sdk-latest\Directory.Build.props')" />
+  <PropertyGroup>
+    <YxSdkDir Condition="'$(YxSdkDir)' == '' and '$(YX_SDK_DIR)' != ''">$([MSBuild]::EnsureTrailingSlash('$(YX_SDK_DIR)'))</YxSdkDir>
+    <YxSdkDir Condition="'$(YxSdkDir)' == ''">$(MSBuildThisFileDirectory)..\yixianpai-mod-sdk\sdk\</YxSdkDir>
+    <YxRefs Condition="'$(YxRefs)' == '' and '$(YX_REFS)' != ''">$([MSBuild]::EnsureTrailingSlash('$(YX_REFS)'))</YxRefs>
+    <YxRefs Condition="'$(YxRefs)' == ''">$(MSBuildThisFileDirectory)..\yixianpai-mod-sdk\refs\</YxRefs>
+  </PropertyGroup>
+</Project>

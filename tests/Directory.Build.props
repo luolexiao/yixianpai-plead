@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="..\Directory.Build.props" />
+  <PropertyGroup>
+    <YxTestArtifactsRoot>$([System.IO.Path]::Combine($([System.IO.Path]::GetTempPath()), 'yixianpai-mod-tests', 'plead'))</YxTestArtifactsRoot>
+    <BaseOutputPath>$(YxTestArtifactsRoot)\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(YxTestArtifactsRoot)\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

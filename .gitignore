@@ -1,0 +1,9 @@
+bin/
+obj/
+plugins/
+dist/
+_artifacts/
+refs/
+*.dll
+*.zip
+*.user
